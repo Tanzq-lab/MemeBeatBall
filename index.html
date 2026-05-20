@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="format-detection" content="telephone=no,email=no,address=no" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Meme Beat Ball</title>
+  <style>
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: #050816;
+      color: #fff;
+      touch-action: none;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+    body {
+      position: fixed;
+      inset: 0;
+    }
+    canvas {
+      display: block;
+      width: 100vw;
+      height: 100vh;
+      touch-action: none;
+      background: #050816;
+    }
+    #nickname-panel {
+      position: fixed;
+      left: 50%;
+      top: 50%;
+      z-index: 20;
+      width: min(82vw, 360px);
+      transform: translate(-50%, -50%);
+      display: none;
+      padding: 22px 20px 18px;
+      border-radius: 22px;
+      box-sizing: border-box;
+      background: linear-gradient(180deg, rgba(29, 20, 80, 0.98), rgba(7, 8, 24, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55), 0 0 26px rgba(104, 62, 255, 0.35);
+    }
+    #nickname-panel.is-open { display: block; }
+    #nickname-panel h2 {
+      margin: 0 0 14px;
+      text-align: center;
+      font-size: 24px;
+      letter-spacing: 0.04em;
+      color: #fff23b;
+      text-shadow: 0 2px 0 #000, 0 0 10px rgba(255, 242, 59, 0.4);
+    }
+    #nickname-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      box-sizing: border-box;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.26);
+      outline: none;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.38);
+      font-size: 18px;
+      text-align: center;
+    }
+    #nickname-message {
+      min-height: 22px;
+      margin: 10px 0 12px;
+      text-align: center;
+      font-size: 13px;
+      color: #67e8f9;
+    }
+    .nickname-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .nickname-actions button {
+      height: 44px;
+      border: 0;
+      border-radius: 999px;
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    #nickname-cancel { background: linear-gradient(180deg, #52536e, #25263d); }
+    #nickname-save { background: linear-gradient(180deg, #ff4fd8, #8d20ff); }
+    #boot-tip {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: calc(env(safe-area-inset-bottom, 0px) + 14px);
+      z-index: 2;
+      text-align: center;
+      color: rgba(255, 255, 255, 0.58);
+      font-size: 12px;
+      pointer-events: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="game-canvas"></canvas>
+  <div id="nickname-panel" role="dialog" aria-modal="true" aria-label="修改排行榜名字">
+    <h2>修改名字</h2>
+    <input id="nickname-input" maxlength="10" autocomplete="off" placeholder="输入昵称" />
+    <div id="nickname-message">修改后会同步你的最远距离</div>
+    <div class="nickname-actions">
+      <button id="nickname-cancel" type="button">取消</button>
+      <button id="nickname-save" type="button">保存</button>
+    </div>
+  </div>
+  <div id="boot-tip">Meme Beat Ball · 左右滑动踩块，跑得越远越强</div>
+
+  <!-- 233 / 乐园广告 SDK：本地调试缺失时会走 DEBUG 模拟，不会阻塞游戏。 -->
+  <script src="https://cdn.233xyx.com/h5ad/metah5ad_v1.min.js" defer></script>
+  <script src="https://wstatic-01-ali.233leyuan.com/common/h5API/mta-h5-api.js" type="module"></script>
+  <script src="./game.js" defer></script>
+</body>
+</html>

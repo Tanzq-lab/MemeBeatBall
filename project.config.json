@@ -1,0 +1,24 @@
+{
+  "description": "Meme Beat Ball H5 / 抖音小游戏项目",
+  "appid": "",
+  "projectname": "Meme Beat Ball",
+  "setting": {
+    "es6": true,
+    "urlCheck": true,
+    "autoCompile": true
+  },
+  "packOptions": {
+    "ignore": [
+      { "type": "folder", "value": "node_modules" },
+      { "type": "folder", "value": "dist" },
+      { "type": "folder", "value": "output" },
+      { "type": "file", "value": "README.md" }
+    ]
+  },
+  "condition": {
+    "game": {
+      "current": -1,
+      "list": []
+    }
+  }
+}
